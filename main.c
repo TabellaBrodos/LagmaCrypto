@@ -11,7 +11,13 @@
 
 int main() {
 	if (sodium_init() < 0) return 1;
-	char Pwd[]="PasswordSegreta";
+	unsigned char salt[crypto_pwhash_SALTBYTES];
+	FILE *f=fopen("dati.bin","wb");
+	if(f==NULL){
+		printf("errore apertura");
+		return;
+	}
+	
 	char Gesti[64];
 	srand((unsigned int)time(NULL));
 	char testo[65]={0};
@@ -61,7 +67,7 @@ int main() {
     	
 	}
 	printf("\n");
-    
+    ScriviIntestazione(f,Gesti,salt);
 
 
 	return 0;
