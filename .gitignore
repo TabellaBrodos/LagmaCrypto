@@ -2,4 +2,4 @@
 *.o
 *.bin
 *.txt
-/f.cf.c
+/f.c
