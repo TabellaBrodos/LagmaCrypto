@@ -62,12 +62,36 @@ int main() {
         printf("\n");
     }
     ControlloGesti(Gesti);
+    
+    ScriviIntestazione(f,Gesti,);
+	char hashFile[crypto_pwhash_STRBYTES] = {0};
+	
+    if(fread(hashFile,1,sizeof(hashFile),f)!=sizeof(hash)){
+    	printf("errore nella lettura dell'hash del file");
+    	return;
+	}
+	unsigned char SaltFile[crypto_pwhash_SALTBYTES];
+	if(fread(SaltFile,1,sizeof(SaltFile),f)!=sizeof(SaltFile)){
+		printf("errore nella lettura del salt del file");
+		return;
+	}
+	memset(Gesti,0,sizeof(Gesti));
+	ControlloGesti(Gesti);
     for(i=0;i<strlen(Gesti);i++){
     	printf("%c",Gesti[i]);
     	
 	}
 	printf("\n");
-    ScriviIntestazione(f,Gesti,salt);
+	char hashFinale[crypto_pwhash_STRBYTES] = {0};
+	HashSaltArg(Gesti,SaltFile,hashFinale);
+	if(strcmp(hashFile,hashFinale)){
+		XOR(trans);
+	}
+	else{
+		printf("Password sbagliata");
+	}
+	
+	
 
 
 	return 0;
