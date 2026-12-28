@@ -1,12 +1,13 @@
 #include "binario.h"
 #include"hash.h"
-#include"file.h"
+
 #include<string.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 #include<sodium.h>
 #include<conio.h>
+#include"File.h"
 
 
 
