@@ -1,5 +1,6 @@
 #include "binario.h"
 #include"hash.h"
+#include"file.h"
 #include<string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -63,17 +64,20 @@ int main() {
     }
     ControlloGesti(Gesti);
     
-    ScriviIntestazione(f,Gesti,);
+    ScriviIntestazione(f,Gesti,salt);
+    fclose(f);
+    f=fopen("dati.bin","rb");
+    if(f==NULL) return 1;
 	char hashFile[crypto_pwhash_STRBYTES] = {0};
 	
     if(fread(hashFile,1,sizeof(hashFile),f)!=sizeof(hash)){
     	printf("errore nella lettura dell'hash del file");
-    	return;
+    	return 1;
 	}
 	unsigned char SaltFile[crypto_pwhash_SALTBYTES];
 	if(fread(SaltFile,1,sizeof(SaltFile),f)!=sizeof(SaltFile)){
 		printf("errore nella lettura del salt del file");
-		return;
+		return 1;
 	}
 	memset(Gesti,0,sizeof(Gesti));
 	ControlloGesti(Gesti);
@@ -82,9 +86,7 @@ int main() {
     	
 	}
 	printf("\n");
-	char hashFinale[crypto_pwhash_STRBYTES] = {0};
-	HashSaltArg(Gesti,SaltFile,hashFinale);
-	if(strcmp(hashFile,hashFinale)){
+	if(crypto_pwhash_str_verify(hashFile,Gesti,strlen(Gesti))==0){
 		XOR(trans);
 	}
 	else{
