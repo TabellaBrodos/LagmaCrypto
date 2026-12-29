@@ -4,8 +4,8 @@
 CPP      = g++.exe
 CC       = gcc.exe
 WINDRES  = windres.exe
-OBJ      = main.o binario.o ControlPassword.o File.o
-LINKOBJ  = main.o binario.o ControlPassword.o File.o
+OBJ      = main.o binario.o File.o Hash.o
+LINKOBJ  = main.o binario.o File.o Hash.o
 LIBS     = -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib" -L"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/lib" -L"C:/libsodium-win64/lib" -static-libgcc -lWs2_32 -lsodium
 INCS     = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/libsodium-win64/include"
 CXXINCS  = -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/x86_64-w64-mingw32/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include" -I"C:/Program Files (x86)/Embarcadero/Dev-Cpp/TDM-GCC-64/lib/gcc/x86_64-w64-mingw32/9.2.0/include/c++"
@@ -30,8 +30,8 @@ main.o: main.c
 binario.o: binario.c
 	$(CC) -c binario.c -o binario.o $(CFLAGS)
 
-ControlPassword.o: ControlPassword.c
-	$(CC) -c ControlPassword.c -o ControlPassword.o $(CFLAGS)
-
 File.o: File.c
 	$(CC) -c File.c -o File.o $(CFLAGS)
+
+Hash.o: Hash.c
+	$(CC) -c Hash.c -o Hash.o $(CFLAGS)

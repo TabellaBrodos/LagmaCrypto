@@ -45,11 +45,12 @@ void Tabella(char Tab[8][8],char testo[65]){
 
 }
 
-void XOR(int trans[16][32]){
+void XOR(char Tab[8][8],unsigned char key[32]){
 	int i,j;
+	int pos=0;
 	for(i=0;i<16;i++){
 		for(j=0;j<32;j++){
-			
+			Tab[i][j] ^= key[(i*8+j)%32];
 		}
 	}
 }

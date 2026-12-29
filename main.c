@@ -17,7 +17,7 @@ int main() {
 	FILE *f=fopen("dati.bin","wb");
 	if(f==NULL){
 		printf("errore apertura");
-		return;
+		return 1;
 	}
 	
 	char Gesti[64];
@@ -49,20 +49,9 @@ int main() {
 		}
 			printf("\n");
 	}
-			Transform(trans,Tab);
 	
 	
-    for (int i = 0; i < 16; i++) {
-        for (int j = 0; j < 32; j++) {
-            printf("%d", trans[i][j]);
-            
-            
-            if ((j + 1) % 8 == 0) {
-                printf(" ");
-            }
-        }
-        printf("\n");
-    }
+		
     ControlloGesti(Gesti);
     
     ScriviIntestazione(f,Gesti,salt);
@@ -71,7 +60,7 @@ int main() {
     if(f==NULL) return 1;
 	char hashFile[crypto_pwhash_STRBYTES] = {0};
 	
-    if(fread(hashFile,1,sizeof(hashFile),f)!=sizeof(hash)){
+    if(fread(hashFile,1,sizeof(hashFile),f)!=sizeof(hashFile)){
     	printf("errore nella lettura dell'hash del file");
     	return 1;
 	}
@@ -87,13 +76,43 @@ int main() {
     	
 	}
 	printf("\n");
+	unsigned char key[32];
 	if(crypto_pwhash_str_verify(hashFile,Gesti,strlen(Gesti))==0){
-		XOR(trans);
+		if(HashSaltArg(Gesti,SaltFile,key)!=0) return 1;
+		XOR(Tab,key);
+		for(i=0;i<8;i++){
+		for(j=0;j<8;j++){
+			
+			if(Tab[i][j]==0){
+			printf(".");	
+			}
+			else{
+			printf("%c",Tab[i][j]);	
+			}
+		
+		}
+			printf("\n");
+	}
+	    
 	}
 	else{
 		printf("Password sbagliata");
 	}
 	
+		Transform(trans,Tab);
+	
+	
+    for (int i = 0; i < 16; i++) {
+        for (int j = 0; j < 32; j++) {
+            printf("%d", trans[i][j]);
+            
+            
+            if ((j + 1) % 8 == 0) {
+                printf(" ");
+            }
+        }
+        printf("\n");
+    }
 	
 
 
