@@ -11,7 +11,6 @@
 
 
 
-/* stampe di controllo */
 void StampaTabella(char Tab[8][8]){
 	int i,j;
 	for(i=0;i<8;i++){
@@ -23,7 +22,6 @@ void StampaTabella(char Tab[8][8]){
 	}
 }
 
-/* dopo lo XOR molti byte non sono stampabili: li mostro in esadecimale */
 void StampaEsadecimale(char Tab[8][8]){
 	int i,j;
 	for(i=0;i<8;i++){
