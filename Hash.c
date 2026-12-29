@@ -4,10 +4,10 @@
 #include<conio.h>
 
 
-int HashSaltArg(char Gesti[64],unsigned char salt[crypto_pwhash_SALTBYTES],unsigned char key[32]){
+int HashSaltArg(char Gesti[64],unsigned char salt[crypto_pwhash_SALTBYTES],unsigned char key[96]){
 	
     
-    if (crypto_pwhash(key, 32, Gesti, strlen(Gesti), salt,
+    if (crypto_pwhash(key, 96, Gesti, strlen(Gesti), salt,
                       crypto_pwhash_OPSLIMIT_INTERACTIVE,
                       crypto_pwhash_MEMLIMIT_INTERACTIVE,
                       crypto_pwhash_ALG_ARGON2ID13) != 0) return 1;

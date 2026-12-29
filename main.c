@@ -76,7 +76,7 @@ int main() {
     	
 	}
 	printf("\n");
-	unsigned char key[32];
+	unsigned char key[96];
 	if(crypto_pwhash_str_verify(hashFile,Gesti,strlen(Gesti))==0){
 		if(HashSaltArg(Gesti,SaltFile,key)!=0) return 1;
 		XOR(Tab,key);
@@ -93,6 +93,14 @@ int main() {
 		}
 			printf("\n");
 	}
+	unsigned char tag[crypto_auth_BYTES];
+    crypto_auth(tag, (unsigned char *)Tab, 64, key+64);
+    fclose(f);
+    f = fopen("dati.bin", "ab");
+    if(f == NULL) return 1;
+    fwrite(Tab, 1, 64, f);  
+    fwrite(tag, 1, 32, f);   
+    fclose(f);
 	    
 	}
 	else{
